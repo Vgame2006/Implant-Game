@@ -13,7 +13,7 @@ let lhp=-1,flash=0;
 function atmo(){if(st!='play'&&st!='dead')return;const W0=C.width,H0=C.height;
 if(lhp>pl.hp+.5)flash=1;lhp=pl.hp;flash=Math.max(0,flash-dt*3.5);
 g.save();
-if(st=='play'){const x=pl.x-cam,y=pl.y-17,r=g.createRadialGradient(x,y,2,x,y,95);r.addColorStop(0,'rgba(120,255,170,.16)');r.addColorStop(1,'rgba(120,255,170,0)');g.globalCompositeOperation='lighter';g.fillStyle=r;g.fillRect(x-95,y-95,190,190)}
+if(st=='play'){const x=CPX(pl.x),y=CPY(pl.y-17),r=g.createRadialGradient(x,y,2,x,y,95);r.addColorStop(0,'rgba(120,255,170,.16)');r.addColorStop(1,'rgba(120,255,170,0)');g.globalCompositeOperation='lighter';g.fillStyle=r;g.fillRect(x-95,y-95,190,190)}
 const col=(ML&&zone==4&&THM[ML.th])?THM[ML.th].acc:'#9cf';
 g.globalCompositeOperation='lighter';g.fillStyle=col;
 for(const p of DU){p.y-=p.v*dt;if(p.y<-2)p.y=H0+2;const x=((p.x-cam*p.z)%W0+W0)%W0,s=p.z>.6?2:1;g.globalAlpha=.1+.2*Math.pow(Math.sin(T*1.5+p.ph),2)*p.z;g.fillRect(x|0,p.y|0,s,s)}

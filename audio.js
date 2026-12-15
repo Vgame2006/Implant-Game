@@ -8,11 +8,11 @@ function snd(k,f,d,ty,v,f2){if(!VOL.on||!ac())return;const n=performance.now();i
 /* музыка: процедурный луп, настроение зависит от места */
 const MOODS={menu:{bpm:70,root:41,sc:[0,3,7,10],lead:0},base:{bpm:84,root:43,sc:[0,3,5,7,10],lead:1},mission:{bpm:112,root:38,sc:[0,1,5,7,8],lead:1},boss:{bpm:140,root:36,sc:[0,1,3,6,7],lead:1}};
 let mood='',mstep=0,nextT=0;const mf=n=>440*Math.pow(2,(n-69)/12);
-function note(f,t,d,ty,v){const o=AC.createOscillator(),q=AC.createGain();o.type=ty;o.frequency.value=f;q.gain.setValueAtTime(.0001,t);q.gain.exponentialRampToValueAtTime(v,t+.02);q.gain.exponentialRampToValueAtTime(.0001,t+d);o.connect(q);q.connect(MU);o.start(t);o.stop(t+d+.05)}
-function musicTick(){if(!AC||AC.state!='running'||!mood)return;const M=MOODS[mood],sd=60/M.bpm/2;if(nextT<AC.currentTime)nextT=AC.currentTime+.05;while(nextT<AC.currentTime+.3){const i=mstep++;if(i%2==0)note(mf(M.root+(i%16<8?0:M.sc[2])),nextT,sd*1.8,'triangle',.6);if(M.lead&&i%4==2)note(mf(M.root+24+M.sc[(i*3+(i>>3))%M.sc.length]),nextT,sd*1.5,'square',.1);if(mood=='boss'&&i%4==0)note(mf(M.root-12),nextT,sd*3,'sawtooth',.25);nextT+=sd}}
+function synNote(f,t,d,ty,v){const o=AC.createOscillator(),q=AC.createGain();o.type=ty;o.frequency.value=f;q.gain.setValueAtTime(.0001,t);q.gain.exponentialRampToValueAtTime(v,t+.02);q.gain.exponentialRampToValueAtTime(.0001,t+d);o.connect(q);q.connect(MU);o.start(t);o.stop(t+d+.05)}
+function musicTick(){if(!AC||AC.state!='running'||!mood)return;const M=MOODS[mood],sd=60/M.bpm/2;if(nextT<AC.currentTime)nextT=AC.currentTime+.05;while(nextT<AC.currentTime+.3){const i=mstep++;if(i%2==0)synNote(mf(M.root+(i%16<8?0:M.sc[2])),nextT,sd*1.8,'triangle',.6);if(M.lead&&i%4==2)synNote(mf(M.root+24+M.sc[(i*3+(i>>3))%M.sc.length]),nextT,sd*1.5,'square',.1);if(mood=='boss'&&i%4==0)synNote(mf(M.root-12),nextT,sd*3,'sawtooth',.25);nextT+=sd}}
 /* эффекты из событий: рывок, выстрел, подбор, капсула, прыжок, смерть, победа */
 const pv={};
-function sfxPoll(){const m=st=='menu'||st=='story'||st=='end'?'menu':zone==3?'base':zone==2?'boss':'mission';if(m!=mood){mood=m;mstep=0}musicTick();
+function sfxPoll(){const m=st=='menu'||st=='story'||st=='end'?'menu':zone==3?'base':zone==2||zone==6?'boss':'mission';if(m!=mood){mood=m;mstep=0}musicTick();
 if(pl.dash>(pv.dash||0))snd('dash',300,.14,'sine',.08,900);
 if(pb.length>(pv.pb|0))snd('shoot',720,.12,'square',.05,200);
 if(pk.length<(pv.pk|0)&&zone==pv.zone&&st=='play'){snd('pick',500,.08,'triangle',.08,900)}

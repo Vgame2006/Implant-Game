@@ -27,7 +27,7 @@ const n=Math.max(s.cost,s.link);for(let i=0;i<n;i++){const on=i<s.cost;g.fillSty
 g.font='7px monospace';g.fillStyle=s.over?(Math.sin(T*10)>0?'#f84':'#fb8'):'#6ab';g.fillText(s.over?'ПЕРЕГРУЗ: урон по вам ×'+(1+.5*s.over).toFixed(1):'СВЯЗЬ '+s.cost+'/'+s.link,8,36)}
 /* числа урона */
 const DN=[];function addDmg(x,y,v,c){if(!(v>0))return;DN.push({x,y,v,c,t:.8});if(DN.length>30)DN.shift()}
-function drawDN(){if(!DN.length)return;g.save();g.font='bold 8px monospace';g.textAlign='center';for(let i=DN.length-1;i>=0;i--){const q=DN[i];q.t-=dt;q.y-=22*dt;if(q.t<=0){DN.splice(i,1);continue}const x=Math.round(q.x-cam),y=Math.round(q.y);g.globalAlpha=Math.min(1,q.t*3);g.fillStyle='#000';g.fillText(q.v,x+1,y+1);g.fillStyle=q.c;g.fillText(q.v,x,y)}g.restore()}
+function drawDN(){if(!DN.length)return;g.save();g.font='bold 8px monospace';g.textAlign='center';for(let i=DN.length-1;i>=0;i--){const q=DN[i];q.t-=dt;q.y-=22*dt;if(q.t<=0){DN.splice(i,1);continue}const x=Math.round(CPX(q.x)),y=Math.round(CPY(q.y));g.globalAlpha=Math.min(1,q.t*3);g.fillStyle='#000';g.fillText(q.v,x+1,y+1);g.fillStyle=q.c;g.fillText(q.v,x,y)}g.restore()}
 /* способности с индикаторами перезарядки */
 function hudAbil(){const q=stats(),L=[];
 if(q.acc)L.push(['Q','УСКОР',pl.accT>0?pl.accT/2:pl.accCd>0?1-pl.accCd/5:1,pl.accT>0?'ВКЛ':pl.accCd>0?pl.accCd.toFixed(1)+'с':'готов',pl.accT>0]);
@@ -39,7 +39,7 @@ L.forEach((a,i)=>{const y=42+i*12,f=Math.max(0,Math.min(1,a[2])),rd=f>=1;g.fillS
 g.restore()}
 /* полоски здоровья врагов и мини-шкала прогресса уровня */
 function drawBars(){g.save();
-for(const e of en){if(e.mhp&&e.hp<e.mhp&&e.hp>0){const x=Math.round(e.x-cam)-9,y=Math.round(e.y)-31;if(x<-20||x>W)continue;g.fillStyle='rgba(0,0,0,.7)';g.fillRect(x-1,y-1,20,4);g.fillStyle='#3a0c10';g.fillRect(x,y,18,2);g.fillStyle=e.hp/e.mhp<.35?'#f84':'#e44';g.fillRect(x,y,Math.round(18*e.hp/e.mhp),2)}}
+for(const e of en){if(e.t!='B'&&e.mhp&&e.hp<e.mhp&&e.hp>0){const x=Math.round(CPX(e.x))-9,y=Math.round(CPY(e.y)-33*kz());if(x<-20||x>W)continue;g.fillStyle='rgba(0,0,0,.7)';g.fillRect(x-1,y-1,20,4);g.fillStyle='#3a0c10';g.fillRect(x,y,18,2);g.fillStyle=e.hp/e.mhp<.35?'#f84':'#e44';g.fillRect(x,y,Math.round(18*e.hp/e.mhp),2)}}
 if(zone==4&&ML&&Zn&&Zn.w){const x0=W/2-60,y=28,k=v=>x0+Math.max(0,Math.min(1,v/Zn.w))*120;g.fillStyle='rgba(0,0,0,.55)';g.fillRect(x0-2,y-2,124,6);g.fillStyle='#1a2a3a';g.fillRect(x0,y,120,2);g.fillStyle='#e44';for(const e of en)g.fillRect(Math.round(k(e.x)),y-1,1,4);if(ML.exit){g.fillStyle='#fc5';g.fillRect(Math.round(k(ML.exit)),y-2,2,6)}g.fillStyle='#6cf';g.fillRect(Math.round(k(pl.x))-1,y-2,3,6)}
 g.restore()}
 {const he=hitE,hb=hitB,hh=hurt,d1=draw;

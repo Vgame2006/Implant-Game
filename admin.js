@@ -38,7 +38,7 @@ const A={
  ord:v=>{toggle();goMission('o'+v)},
  rerm:()=>{S.rm=[];const d=S.done[2];S.done[2]=1;ensureRand(1);if(!d)delete S.done[2]},
  rnd:()=>{const d=S.done[2];S.done[2]=1;ensureRand(0);if(!d)delete S.done[2];if(S.rm[0]){toggle();startPick('r0')}},
- finish:()=>{if(zone==2&&boss){toggle();winEnd()}else if(ML&&(zone==4||zone==5)){toggle();endLevel()}else note('Сейчас нет активного задания')},
+ finish:()=>{if(zone==2&&boss){toggle();winEnd()}else if(ML&&(zone==4||zone==5||zone==6)){toggle();endLevel()}else note('Сейчас нет активного задания')},
  base:()=>{toggle();ML=null;MI=-1;pl.hp=pl.mh;pl.bleed=0;loadZone(3,440);fade=1},
  unlock:()=>{for(let i=1;i<=15;i++)S.done[i]=1;S.rep=Math.max(S.rep,REQ[14])},reset:()=>{S.done={};S.rep=0},
  give:()=>{S.store.push(mk($a('admi').value))},all:()=>{names.forEach(k=>S.store.push(mk(k)))},clear:()=>{S.store=[]},
@@ -58,7 +58,7 @@ setInterval(stat,250);
 setOn=v=>{btn.style.display=v?'':'none';if(!v){if(!P.hidden)toggle();ADM.god=0;ADM.dmg=0;gm=1}};
 }
 const lab=document.getElementById('build');
-function paint(){if(lab)lab.textContent='Сборка 1.5.0 · 2026.12.15'+(on?' · режим разработчика':'')}
+function paint(){if(lab)lab.textContent='Сборка 2.4.1 · 2026.12.15'+(on?' · режим разработчика':'')}
 function enable(v){on=v;try{v?localStorage.setItem('implant_admin','1'):localStorage.removeItem('implant_admin')}catch(e){}if(v&&!built){built=1;build()}if(setOn)setOn(v);paint()}
 if(on)enable(1);else paint();
 let n=0,lt=0;

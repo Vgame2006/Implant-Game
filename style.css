@@ -34,3 +34,10 @@ button{background:#12304a;color:#9df;border:1px solid #2b6a96;padding:5px 8px;ma
 
 .tb2{position:absolute;width:58px;height:58px;border-radius:50%;font-size:9px;padding:0;opacity:.85}
 #tm{position:absolute;top:calc(10px + env(safe-area-inset-top,0px));left:10px;display:flex;gap:8px}#tm button{width:44px;height:44px;font-size:20px;padding:0}
+
+html,body{overscroll-behavior:none;touch-action:manipulation;-webkit-tap-highlight-color:transparent;-webkit-user-select:none;user-select:none}
+input,select,textarea{-webkit-user-select:auto;user-select:auto}
+#menu{overflow-y:auto;justify-content:flex-start;padding-top:max(16px,4vh);padding-bottom:16px}#menu>:first-child{margin-top:auto}#menu>:last-child{margin-bottom:auto}
+@media (max-height:480px){#menu h1{font-size:30px;letter-spacing:6px}#menu button{padding:6px}}
+button:focus-visible,select:focus-visible,input:focus-visible,summary:focus-visible{outline:2px solid #fc5;outline-offset:2px}
+@media (prefers-reduced-motion:reduce){#menu>*,#menu h1{animation:none!important}}
