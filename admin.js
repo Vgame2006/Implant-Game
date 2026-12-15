@@ -58,7 +58,7 @@ setInterval(stat,250);
 setOn=v=>{btn.style.display=v?'':'none';if(!v){if(!P.hidden)toggle();ADM.god=0;ADM.dmg=0;gm=1}};
 }
 const lab=document.getElementById('build');
-function paint(){if(lab)lab.textContent='Сборка 2.4.1 · 2026.12.15'+(on?' · режим разработчика':'')}
+function paint(){if(lab)lab.textContent='Сборка 2.6.0 · 2026.12.15'+(on?' · режим разработчика':'')}
 function enable(v){on=v;try{v?localStorage.setItem('implant_admin','1'):localStorage.removeItem('implant_admin')}catch(e){}if(v&&!built){built=1;build()}if(setOn)setOn(v);paint()}
 if(on)enable(1);else paint();
 let n=0,lt=0;

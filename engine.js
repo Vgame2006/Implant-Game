@@ -34,7 +34,7 @@ if(ct>.4&&Math.random()<.5){const f=Math.random()<.5?1:0;fx.push({x:pl.x,y:pl.y-
 if(ct>3.2){fade=clamp((ct-3.2)/.7,0,1)}
 if(ct>3.9){S.store=S.store.filter(i=>D[i.id].nat);for(const k in S.eq)if(!D[S.eq[k].id].nat)delete S.eq[k];loadZone(1,40);fade=1;say('«Теперь железо моё». Свалка. Найди себе новое тело.',4)}}
 function upd(){T+=dt;shake=Math.max(0,shake-dt*20);msg.t-=dt;fade=Math.max(0,fade-dt*(st=='cut'?0:.8));const s=stats();
-if(st=='menu')return;if(st=='end'){if(P.Space||P.Enter)location.reload();return}if(st=='ride'){ct+=dt;shake=ML.rt=='lift'?2:0;if(ct>(ML.rt=='lift'?1.6:.8)){shake=0;ML.seg++;buildSeg();loadZone(4,60);fade=1;say('Следующий участок '+(ML.seg+1)+'/'+ML.segs,3)}return}if(st=='story'||st=='talk'){storyUpd();return}if(st=='ui'){padCursor();if(P.Escape||P.Tab||P.KeyE)closeUI();return}if(st=='inv'){padCursor();if(P.Tab||P.Escape||(P.KeyE&&cap))closeInv();return}
+if(st=='menu')return;if(st=='end'){if(P.Space||P.Enter){if(typeof epNext=='function'&&epNext())return;location.reload()}return}if(st=='ride'){ct+=dt;shake=ML.rt=='lift'?2:0;if(ct>(ML.rt=='lift'?1.6:.8)){shake=0;ML.seg++;buildSeg();loadZone(4,60);fade=1;say('Следующий участок '+(ML.seg+1)+'/'+ML.segs,3)}return}if(st=='story'||st=='talk'){storyUpd();return}if(st=='ui'){padCursor();if(P.Escape||P.Tab||P.KeyE)closeUI();return}if(st=='inv'){padCursor();if(P.Tab||P.Escape||(P.KeyE&&cap))closeInv();return}
 if(st=='dead'){dd-=dt;if(dd<0)respawn();return}
 if(st=='win'){if(P.Space||P.Enter||P.KeyE)winEnd();return}
 if(st=='cut'){stealCut();return}
@@ -196,7 +196,7 @@ stick($('jl'),$('kl'),(x,y)=>{TM.x=x;TM.y=y});
 stick($('jr'),$('kr'),(x,y,on)=>{if(on){if(!TA.d){TA.d=1;TA.t0=Date.now();TA.mx=0}TA.mx=Math.max(TA.mx,Math.hypot(x,y));TA.x=x;TA.y=y;TA.on=Math.hypot(x,y)>.25}else{if(TA.on)atkReq={x:TA.x,y:TA.y};else if(TA.d&&(Date.now()-TA.t0<400||TA.mx<.25))autoAtk();TA.d=0;TA.on=0}});
 $('tbd').onpointerdown=()=>{P.KeyK=1};$('tbe').onpointerdown=()=>{P.KeyE=1};$('tbi').onpointerdown=()=>{P.Tab=1};$('tbm').onpointerdown=()=>{if(st=='play')pause()};
 onmousemove=e=>{const r=C.getBoundingClientRect(),sc=Math.min(r.width/W,r.height/H);mx=(e.clientX-r.left-(r.width-W*sc)/2)/sc;my=(e.clientY-r.top-(r.height-H*sc)/2)/sc};
-C.onmousedown=e=>{if(st=='end'){location.reload();return}if(mode=='kb'&&st=='play'){const c=REVM['Mouse'+e.button];if(c){if(!K[c])P[c]=1;K[c]=1}}};onmouseup=e=>{const c=REVM['Mouse'+e.button];if(c)K[c]=0};C.oncontextmenu=e=>e.preventDefault();
+C.onmousedown=e=>{if(st=='end'){if(typeof epNext=='function'&&epNext())return;location.reload();return}if(mode=='kb'&&st=='play'){const c=REVM['Mouse'+e.button];if(c){if(!K[c])P[c]=1;K[c]=1}}};onmouseup=e=>{const c=REVM['Mouse'+e.button];if(c)K[c]=0};C.oncontextmenu=e=>e.preventDefault();
 function menuScene(){const t=T,br=Math.sin(t*1.3)*.8;g.save();g.translate(W,0);g.scale(-1,1);g.fillStyle='#070a10';g.fillRect(0,0,W,H);
 g.fillStyle='#0e141d';g.fillRect(0,0,120,H);for(let i=0;i<5;i++){g.fillStyle='#090d14';g.fillRect(10+i*20,0,4,H)}
 g.fillStyle='#111925';g.fillRect(0,216,W,54);g.fillStyle='#1d2a3b';g.fillRect(0,216,W,2);

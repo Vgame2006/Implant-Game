@@ -1,5 +1,5 @@
 /* офлайн-кэш: сначала сеть (чтобы обновления доходили), при отсутствии сети — кэш */
-const V='implant-v17',F=['./','index.html','style.css','theme.css','fx.js','data.js','engine.js','boss.js','icons.js','story.js','base.js','missions.js','levels.js','system.js','notify.js','variety.js','anim.js','arena.js','juice.js','vfx.js','story2.js','walks.js','audio.js','admin.js','pwa.js','controls.js','manifest.webmanifest','icon.svg','icon-192.png','icon-512.png','icon-maskable-512.png'];
+const V='implant-v19',F=['./','index.html','style.css','theme.css','fx.js','data.js','engine.js','boss.js','icons.js','story.js','base.js','missions.js','levels.js','system.js','notify.js','variety.js','anim.js','arena.js','juice.js','vfx.js','story2.js','walks.js','epilogue.js','ngplus.js','audio.js','admin.js','pwa.js','controls.js','manifest.webmanifest','icon.svg','icon-192.png','icon-512.png','icon-maskable-512.png'];
 self.addEventListener('install',e=>{e.waitUntil(caches.open(V).then(c=>c.addAll(F)).then(()=>self.skipWaiting()))});
 self.addEventListener('activate',e=>{e.waitUntil(caches.keys().then(k=>Promise.all(k.filter(x=>x!=V).map(x=>caches.delete(x)))).then(()=>self.clients.claim()))});
 self.addEventListener('fetch',e=>{const r=e.request;if(r.method!='GET'||new URL(r.url).origin!=location.origin)return;
