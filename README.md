@@ -12,7 +12,7 @@
 ![без зависимостей](https://img.shields.io/badge/зависимости-0-7fffb0?style=flat-square)
 ![платформы](https://img.shields.io/badge/ПК_·_геймпад_·_телефон-f4a?style=flat-square)
 
-**[▶ Играть в браузере / Play in your browser](https://Vgame2006.github.io/Implant-Game/)**
+**[▶ Играть в браузере / Play in your browser](https://Vgame2006.github.io/Implant-Game/game)**
 
 🇷🇺 Русский · 🇬🇧 English — язык выбирается в «Настройках» (по умолчанию — язык браузера)
 
