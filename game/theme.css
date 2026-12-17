@@ -1,0 +1,66 @@
+/* theme.css — UI visual style (on top of style.css) */
+:root{--acc:#3cf;--acc2:#f4a}
+*{scrollbar-width:thin;scrollbar-color:#2b6a96 #0a1220}
+html,body{background:radial-gradient(ellipse at 50% 40%,#0b1220,#020306 75%)}
+input[type=range],input[type=checkbox]{accent-color:#3cf}
+select{background:#0f2a41;color:#bff;border:1px solid #2b7aa8;padding:2px 4px;font:inherit}
+body::after{content:"";position:fixed;inset:0;pointer-events:none;z-index:40;opacity:0;transition:opacity .3s;background:repeating-linear-gradient(0deg,rgba(0,0,0,.28) 0 1px,transparent 1px 3px),radial-gradient(ellipse at center,transparent 62%,rgba(0,0,0,.4))}
+body.crt::after{opacity:.5}
+/* buttons */
+button{background:linear-gradient(180deg,#16405f,#0f2a41);color:#bff;border:1px solid #2b7aa8;border-radius:2px;text-shadow:0 0 6px #28f8;letter-spacing:.5px;transition:background .15s,box-shadow .15s,border-color .15s,transform .15s}
+button:hover{background:linear-gradient(180deg,#1f5f8c,#143a5a);border-color:#6cf;box-shadow:0 0 12px -2px #3cf}
+button:active{filter:brightness(1.3)}
+/* menu */
+#menu{background:linear-gradient(90deg,#02040af4,#02040a8c 55%,#02040a22)}
+#menu>*{animation:slidein .45s ease-out backwards}#menu>:nth-child(2){animation-delay:.06s}#menu>:nth-child(3){animation-delay:.1s}#menu>:nth-child(4){animation-delay:.14s}#menu>:nth-child(5){animation-delay:.18s}
+@keyframes slidein{from{opacity:0;transform:translateX(-26px)}}
+#menu h1{background:linear-gradient(180deg,#bff,#28f 80%);-webkit-background-clip:text;background-clip:text;color:transparent;text-shadow:none;filter:drop-shadow(0 0 14px #28f);animation:flick 6s infinite}
+@keyframes flick{0%,91%,100%{opacity:1;transform:none}92%{opacity:.55;transform:translateX(-3px)}93%{opacity:1;transform:translateX(3px)}94%{opacity:.8;transform:none}}
+#menu p{letter-spacing:7px;text-transform:uppercase;color:#7ab;font-size:12px}
+#menu button{text-align:left;padding-left:16px;border-left:3px solid var(--acc)}
+#menu button:hover{transform:translateX(8px);border-left-color:var(--acc2)}
+/* panels */
+.pn,.uc,#set,#det{background:linear-gradient(180deg,#0e1826f2,#0a1220f2);border:1px solid #1f3f5a;border-top:2px solid var(--acc);box-shadow:0 10px 30px -12px #000,0 0 18px -10px #28f}
+h3{text-shadow:0 0 8px #28f8}h3::before{content:"▍";color:var(--acc2);margin-right:6px}
+#inv,#ui{background:radial-gradient(ellipse at 50% 30%,rgba(10,20,34,.96),rgba(2,4,8,.97))}
+.it{background:radial-gradient(circle at 50% 35%,#1a2d44,#0c1622);transition:transform .12s,filter .12s}
+.it:hover{transform:translateY(-2px);filter:brightness(1.3)}
+.it.sel{box-shadow:0 0 14px #3cf8}
+.sl{background:repeating-linear-gradient(45deg,#0a1824 0 6px,#0c1d2c 6px 12px)}
+#tt{background:#050a12f2;box-shadow:0 0 12px -2px #3cf8}
+.row{border-bottom:1px solid #16293b}
+/* dialogs */
+#dlg{border:1px solid #2b5675;border-left:4px solid var(--acc2);background:linear-gradient(90deg,#0a1220f6,#070d16ee);box-shadow:0 0 26px -8px #f4a8,0 10px 30px -10px #000;animation:slidein .25s ease-out backwards}
+#dlg b{text-transform:uppercase;text-shadow:0 0 8px currentColor}
+.ch{border-left:3px solid #2b6a96}.ch:hover,.ch.on{border-left-color:var(--acc2)}
+/* touch controls */
+.js{background:radial-gradient(circle,rgba(80,180,255,.2),rgba(80,180,255,.06));box-shadow:0 0 18px -6px #3cf}
+.kn{box-shadow:0 0 14px #3cf8}
+
+/* ===== 2.8.0: boot splash, title screen ===== */
+#boot{position:fixed;inset:0;z-index:99998;background:radial-gradient(ellipse at 50% 45%,#0b1626,#010204 78%);display:flex;align-items:center;justify-content:center;transition:opacity .7s ease,transform .7s ease;cursor:pointer}
+#boot.out{opacity:0;transform:scale(1.04);pointer-events:none}
+#boot .bi{text-align:center;width:min(420px,86vw)}
+#boot .bl{font-size:clamp(34px,8vw,64px);font-weight:700;letter-spacing:.28em;margin-right:-.28em;background:linear-gradient(180deg,#e6fbff,#28f 85%);-webkit-background-clip:text;background-clip:text;color:transparent;filter:drop-shadow(0 0 18px #28f);animation:bootin 1s ease-out backwards,flick 4s 1s infinite}
+#boot .bs{letter-spacing:.9em;margin-right:-.9em;font-size:11px;color:#6a9ab8;text-transform:uppercase;margin-top:6px;animation:bootin 1s .25s ease-out backwards}
+#boot .bb{height:2px;background:#10202e;margin:26px auto 14px;overflow:hidden;animation:bootin .6s .4s backwards}
+#boot .bb i{display:block;height:100%;width:100%;background:linear-gradient(90deg,#28f,#7fffb0);box-shadow:0 0 10px #3cf;transform-origin:left;animation:bootbar 2.2s cubic-bezier(.3,.6,.2,1) forwards}
+#boot .bt{margin:0;text-align:left;font:11px/1.7 ui-monospace,Consolas,monospace;color:#5f8aa6;min-height:94px;white-space:pre-wrap}
+#boot .bk{margin-top:14px;font-size:10px;letter-spacing:.3em;color:#456;text-transform:uppercase;animation:bkblink 1.4s 1s infinite}
+@keyframes bootin{from{opacity:0;transform:translateY(8px)}}
+@keyframes bootbar{from{transform:scaleX(0)}}
+@keyframes bkblink{50%{opacity:.25}}
+/* glitch logo: two coloured offset "shadows" */
+#menu h1{position:relative;font-size:clamp(40px,7vw,68px);letter-spacing:.2em}
+#menu h1::before,#menu h1::after{content:attr(data-t);position:absolute;left:0;top:0;width:100%;-webkit-background-clip:text;background-clip:text;color:transparent;pointer-events:none;opacity:0;filter:none}
+#menu h1::before{background-image:linear-gradient(180deg,#f4a,#f4a);animation:gl1 7s infinite}
+#menu h1::after{background-image:linear-gradient(180deg,#3fe,#3fe);animation:gl2 7s infinite}
+@keyframes gl1{0%,90%,100%{opacity:0;transform:none}91%{opacity:.7;transform:translate(-4px,1px);clip-path:inset(10% 0 55% 0)}93%{opacity:.7;transform:translate(3px,-1px);clip-path:inset(60% 0 8% 0)}95%{opacity:0}}
+@keyframes gl2{0%,91%,100%{opacity:0;transform:none}92%{opacity:.7;transform:translate(4px,-1px);clip-path:inset(45% 0 20% 0)}94%{opacity:.7;transform:translate(-3px,1px);clip-path:inset(5% 0 70% 0)}96%{opacity:0}}
+#menu p{position:relative;padding-bottom:10px}
+#menu p::after{content:"";position:absolute;left:0;bottom:0;width:120px;height:1px;background:linear-gradient(90deg,var(--acc),transparent)}
+#menu button[data-m=play],#menu #bl{border-left-color:var(--acc2);font-weight:700}
+#menu button:focus-visible{outline:1px solid var(--acc2);outline-offset:2px}
+#mhelp{opacity:.5;transition:opacity .25s}#mhelp:hover{opacity:1}
+#mfoot{position:fixed;left:0;right:0;bottom:0;display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap;padding:10px max(7vw,14px);font-size:10px;letter-spacing:.14em;color:#456;text-transform:uppercase;pointer-events:none;background:linear-gradient(0deg,rgba(2,4,10,.8),transparent)}
+#mfoot b{color:#7ab;font-weight:700}

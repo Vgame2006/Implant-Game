@@ -1,0 +1,13 @@
+{
+  "permissions": {
+    "deny": [
+      "Read(./docs/screenshots/**)",
+      "Read(./docs/banner.png)",
+      "Read(./game/og.png)",
+      "Read(./game/icon-*.png)",
+      "Read(./node_modules/**)",
+      "Read(./package-lock.json)",
+      "Read(./**/*.zip)"
+    ]
+  }
+}

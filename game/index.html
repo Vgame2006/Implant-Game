@@ -1,0 +1,45 @@
+<!DOCTYPE html><html lang="en"><head><meta charset="utf-8"><title>{{html.2}}</title>
+<meta name="description" content="{{html.1}}">
+<meta name="theme-color" content="#070a10"><meta property="og:type" content="website"><meta property="og:image" content="og.png"><meta property="og:image:width" content="1200"><meta property="og:image:height" content="630"><meta name="twitter:card" content="summary_large_image"><meta name="twitter:title" content="{{html.2}}"><meta name="twitter:image" content="og.png"><link rel="apple-touch-icon" href="icon-192.png"><link rel="manifest" href="manifest.webmanifest"><meta name="mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-capable" content="yes"><meta property="og:title" content="{{html.2}}"><meta property="og:description" content="{{html.3}}">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns=%27http://www.w3.org/2000/svg%27 viewBox=%270 0 16 16%27%3E%3Crect width=%2716%27 height=%2716%27 fill=%27%23070a10%27/%3E%3Crect x=%274%27 y=%272%27 width=%278%27 height=%2712%27 fill=%27%234cf%27/%3E%3Crect x=%276%27 y=%274%27 width=%274%27 height=%278%27 fill=%27%23070a10%27/%3E%3C/svg%3E">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<link rel="stylesheet" href="style.css"><link rel="stylesheet" href="theme.css"><script src="i18n.js"></script></head><body>
+<svg width="0" height="0" style="position:absolute"><filter id="warp"><feTurbulence id="turb" type="fractalNoise" baseFrequency="0.012" numOctaves="1" seed="3"/><feDisplacementMap id="disp" in="SourceGraphic" scale="0"/></filter></svg>
+<canvas id="c" width="480" height="270" role="img" aria-label="{{html.4}}"></canvas><noscript><p style="color:#bde;padding:20px">JavaScript is required to play.</p></noscript>
+<div id="menu"><h1>{{html.5}}</h1><p>{{html.6}}</p><button data-m="load" id="bl" hidden>{{html.7}}</button><button data-m="play" id="bp">{{html.8}}</button><button data-m="set">{{html.9}}</button><button data-m="abort" id="ba" hidden>{{html.10}}</button><button data-m="exit">{{html.11}}</button>
+<div id="mhelp" style="max-width:430px;font-size:11px;line-height:1.7;color:#789;margin-top:10px"></div>
+<div id="modes" hidden><div style="color:#fc5;margin:6px 0">{{html.12}}</div><button data-m="mode" data-v="kb">{{html.13}}</button><button data-m="mode" data-v="pad">{{html.14}}</button><button data-m="mode" data-v="touch">{{html.15}}</button></div>
+<div id="set" hidden><label>{{html.16}} <input type="range" id="vm" min="0" max="1" step=".05"></label> <label>{{html.17}} <input type="range" id="vs" min="0" max="1" step=".05"></label> <label>{{html.18}} <input type="range" id="vu" min="0" max="1" step=".05"></label> <label><input type="checkbox" id="von"> {{html.19}}</label><br><button id="fs" type="button">{{html.20}}</button><details style="margin:6px 0"><summary style="cursor:pointer;color:#fc5">{{html.21}}</summary><div id="help" style="font-size:11px;color:#9ab"></div></details><label><input type="checkbox" id="fxb" checked> {{html.22}}</label> <label><input type="checkbox" id="fxc" checked> {{html.23}}</label> <label><input type="checkbox" id="fxa" checked> {{html.24}}</label> <label><input type="checkbox" id="fxn" checked> {{html.25}}</label><br><div style="margin:6px 0"><button id="sx" type="button">{{html.26}}</button><button id="si" type="button">{{html.27}}</button><input id="sf" type="file" accept=".json,application/json" hidden></div><div id="sm" style="color:#fc5;font-size:11px;min-height:14px"></div><div id="build" style="color:#678;font-size:11px;margin:6px 0;user-select:none;cursor:default"></div><label>{{html.28}} <select id="o4"><option value="kb">{{html.13}}</option><option value="pad">{{html.14}}</option><option value="touch">{{html.15}}</option></select></label><br><label>{{html.52}} <select id="o8"></select></label><br><label>{{html.29}} <select id="o7"><option value="0">{{html.30}}</option><option value="1" selected>{{html.31}}</option><option value="2">{{html.32}}</option></select></label><br><label><input type="checkbox" id="o1" checked> {{html.33}}</label><br><label><input type="checkbox" id="o2" checked> {{html.34}}</label><br><label>{{html.35}} <input type="range" id="o3" min="5" max="50" value="25"></label><br><label>{{html.36}} <input type="range" id="o5" min="0" max="140" value="26"></label><br><label>{{html.37}} <input type="range" id="o6" min="100" max="170" value="100"></label><div id="kb"></div><div id="gpi" style="color:#fc5;margin:6px 0">{{html.38}}</div><div style="color:#789;font-size:11px">{{html.39}}<br>{{html.40}}</div></div></div>
+<div id="touch" hidden><div id="tm"><button id="tbm">☰</button><button id="tbs" style="font-size:12px">♪</button><button id="tbi" style="font-size:10px">{{html.41}}</button></div><div class="js" id="jl"><div class="kn" id="kl"></div></div><div class="js" id="jr"><div class="kn" id="kr"></div></div><button id="tbd" style="font-size:10px">{{html.42}}</button><button id="tbe">E</button><button id="tbq" class="tb2" style="left:24px;bottom:166px">{{html.43}}</button><button id="tbr" class="tb2" style="left:92px;bottom:166px">{{html.44}}</button><button id="tbf" style="position:absolute;right:170px;bottom:172px;width:56px;height:56px;border-radius:50%;font-size:9px;padding:0">{{html.45}}</button></div>
+<div id="ui" hidden></div><div id="dlg" hidden></div><div id="cur"></div>
+<div id="inv" hidden><div id="row">
+<div class="pn"><h3>{{html.46}}</h3><div id="srt"><button data-sort="type">{{html.47}}</button><button data-sort="cost">{{html.48}}</button><button data-sort="name">{{html.49}}</button></div><div id="store"></div></div>
+<div class="pn"><h3>{{html.50}}</h3><div id="doll"></div></div>
+<div class="pn" id="rp" style="max-width:250px"></div></div><div class="pn" id="det">{{html.51}}</div><div id="tt"></div>
+</div>
+<script>i18nDom()</script>
+<script src="data.js"></script>
+<script src="engine.js"></script>
+<script src="boss.js"></script>
+<script src="icons.js"></script>
+<script src="story.js"></script>
+<script src="base.js"></script>
+<script src="missions.js"></script>
+<script src="levels.js"></script>
+<script src="system.js"></script>
+<script src="notify.js"></script>
+<script src="variety.js"></script>
+<script src="anim.js"></script>
+<script src="arena.js"></script>
+<script src="juice.js"></script>
+<script src="vfx.js"></script>
+<script src="story2.js"></script>
+<script src="walks.js"></script>
+<script src="epilogue.js"></script>
+<script src="ngplus.js"></script>
+<script src="audio.js"></script>
+<script src="fx.js"></script>
+<script src="polish.js"></script>
+<script src="admin.js"></script>
+<script src="pwa.js"></script>
+<script src="controls.js"></script></body></html>
